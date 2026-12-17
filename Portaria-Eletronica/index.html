@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <meta
+      name="description"
+      content="Painel de demonstração da plataforma Sentinela para portarias eletrônicas."
+    />
+    <title>Sentinela — Portaria inteligente</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="#" aria-label="Sentinela início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 3.5 26 7v7.4c0 6.4-4.1 11.6-10 14.1-5.9-2.5-10-7.7-10-14.1V7l10-3.5Z" fill="currentColor" />
+              <path d="m11.5 15.8 3 3.1 6-6.3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>sentinela</strong><small>SMART ACCESS</small></span>
+        </a>
+
+        <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+        <div class="property-switcher">
+          <span class="property-icon">V</span>
+          <span class="property-copy"><strong>Vila Aurora</strong><small>Residencial · 128 unidades</small></span>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <div class="nav-label">GERENCIAMENTO</div>
+        <nav class="nav-list">
+          <a class="nav-link active" href="#visao-geral"><span class="nav-icon">▦</span> Visão geral <span class="active-indicator"></span></a>
+          <a class="nav-link" href="#central-de-acesso"><span class="nav-icon">⌑</span> Central de acesso</a>
+          <a class="nav-link" href="#atividade"><span class="nav-icon">◷</span> Atividade</a>
+          <a class="nav-link" href="https://app.cirkitdesigner.com/project/2d08021a-aa56-43cd-9d6c-f4304eba0f25"><span class="nav-icon">⌘</span> Circuito IoT <span class="nav-count">DEMO</span></a>
+        </nav>
+
+        <div class="nav-label tools-label">SISTEMA</div>
+        <nav class="nav-list">
+          <a class="nav-link" href="#integracao"><span class="nav-icon">⤳</span> Integrações</a>
+          <a class="nav-link" href="#ajuda"><span class="nav-icon">?</span> Ajuda e suporte</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="support-card">
+            <span class="support-icon">✳</span>
+            <strong>Estamos por perto.</strong>
+            <p>Seu time de suporte está disponível para ajudar.</p>
+            <a href="mailto:suporte@sentinela.demo">Falar com suporte <span>↗</span></a>
+          </div>
+          <button class="profile-button" type="button" aria-label="Perfil de Marina Costa">
+            <span class="avatar">MC</span>
+            <span class="profile-copy"><strong>Marina Costa</strong><small>Administradora</small></span>
+            <span class="profile-menu">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="visao-geral">
+        <header class="topbar">
+          <div class="breadcrumbs">Vila Aurora <span>/</span> <strong>Visão geral</strong></div>
+          <div class="topbar-right">
+            <span class="environment-pill"><span></span> AMBIENTE DE DEMONSTRAÇÃO</span>
+            <button class="icon-button notification-button" type="button" aria-label="Notificações">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+              <i></i>
+            </button>
+            <span class="top-avatar">MC</span>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="live-dot"></span> PORTARIA PRINCIPAL <span class="eyebrow-divider">/</span> CONTROLADOR ARDUINO UNO</div>
+              <h1>Bem-vindo, Fernando <span class="wave">✳</span></h1>
+              <p class="page-subtitle">Acompanhe e controle o acesso do seu condomínio em tempo real.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button-outline" id="refreshButton" type="button"><span class="refresh-icon">↻</span> Atualizar</button>
+              <button class="button button-primary" id="quickOpenButton" type="button"><span>↗</span> Liberar acesso</button>
+            </div>
+          </section>
+
+          <section class="status-banner" aria-label="Status do sistema">
+            <span class="status-shield">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5.9c0 5.1-3.3 9.2-8 11.1-4.7-1.9-8-6-8-11.1V6l8-3Z" /><path d="m8.5 12 2.3 2.3 4.8-5" /></svg>
+            </span>
+            <div class="banner-copy">
+              <strong>Seu condomínio está protegido</strong>
+              <span>Todos os componentes estão operacionais e respondendo normalmente.</span>
+            </div>
+            <div class="banner-meta"><span class="banner-pulse"></span> SISTEMA OPERACIONAL</div>
+            <span class="banner-divider"></span>
+            <div class="last-sync"><span>ÚLTIMA SINCRONIZAÇÃO</span><strong id="lastSync">agora mesmo</strong></div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Indicadores do sistema">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Acessos hoje</span><span class="metric-icon blue">↗</span></div>
+              <div class="metric-value" id="accessCount">48 <span class="metric-trend">↑ 12%</span></div>
+              <div class="metric-foot"><span class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>vs. ontem</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Tentativas negadas</span><span class="metric-icon amber">!</span></div>
+              <div class="metric-value" id="deniedCount">02 <span class="metric-caption">hoje</span></div>
+              <div class="metric-foot"><span class="foot-dot amber-dot"></span><span>Nenhuma ameaça detectada</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Tempo médio de abertura</span><span class="metric-icon violet">◷</span></div>
+              <div class="metric-value">1,4 <span class="metric-unit">seg</span></div>
+              <div class="metric-foot"><span class="foot-dot green-dot"></span><span>Dentro do esperado</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Dispositivos conectados</span><span class="metric-icon green">⌘</span></div>
+              <div class="metric-value">04 <span class="metric-caption">de 04</span></div>
+              <div class="metric-foot"><span class="foot-dot green-dot"></span><span>Todos online</span></div>
+            </article>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="panel access-panel" id="central-de-acesso">
+              <div class="panel-heading">
+                <div><div class="section-kicker">CONTROLE MANUAL</div><h2>Central de acesso</h2></div>
+                <span class="secure-tag"><span></span> Seguro</span>
+              </div>
+              <div class="gate-control">
+                <div class="gate-visual" id="gateVisual">
+                  <div class="gate-halo"></div>
+                  <div class="gate-lock" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none"><path d="M20 28v-8a12 12 0 1 1 24 0v8" /><rect x="14" y="27" width="36" height="28" rx="6" /><circle cx="32" cy="39" r="3" /><path d="M32 42v5" /></svg>
+                  </div>
+                  <span class="gate-orbit orbit-one"></span><span class="gate-orbit orbit-two"></span>
+                  <span class="gate-status-chip"><span class="gate-status-dot"></span><span id="gateStatus">FECHADA</span></span>
+                </div>
+                <div class="gate-info">
+                  <span class="gate-label">PORTÃO SOCIAL</span>
+                  <h3 id="gateTitle">Acesso protegido</h3>
+                  <p id="gateDescription">O portão está fechado e o acesso está sendo monitorado.</p>
+                  <button class="button button-primary gate-action" id="gateButton" type="button"><span>↗</span> Liberar portão</button>
+                  <div class="safety-note"><span>◈</span> O acesso será registrado no histórico</div>
+                </div>
+              </div>
+              <div class="panel-divider"></div>
+              <div class="output-row">
+                <div class="output-item"><span class="led led-red" id="redLed"></span><span><strong>LED vermelho</strong><small id="redLedState">Ligado · bloqueado</small></span></div>
+                <div class="output-item"><span class="led led-green" id="greenLed"></span><span><strong>LED verde</strong><small id="greenLedState">Desligado</small></span></div>
+                <button class="buzzer-toggle" id="buzzerButton" type="button" aria-pressed="false"><span class="buzzer-icon">♫</span><span><strong>Buzzer</strong><small id="buzzerState">Em silêncio</small></span><span class="switch"><i></i></span></button>
+              </div>
+            </article>
+
+            <article class="panel keypad-panel">
+              <div class="panel-heading">
+                <div><div class="section-kicker">SIMULAÇÃO INTERATIVA</div><h2>Teclado de acesso</h2></div>
+                <span class="online-tag"><span></span> Online</span>
+              </div>
+              <div class="lcd-screen">
+                <span class="lcd-label">DISPLAY LCD 16×2</span>
+                <div class="lcd-message" id="lcdLineOne">PORTARIA FECHADA</div>
+                <div class="lcd-submessage"><span id="lcdCursor">›</span> <span id="lcdLineTwo">Digite sua senha</span></div>
+              </div>
+              <div class="keypad-layout" id="keypad" aria-label="Teclado numérico virtual">
+                <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button class="function-key" type="button" data-key="A">A</button>
+                <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button class="function-key" type="button" data-key="B">B</button>
+                <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button class="function-key" type="button" data-key="C">C</button>
+                <button class="delete-key" type="button" data-key="*">⌫</button><button type="button" data-key="0">0</button><button class="confirm-key" type="button" data-key="#">↵</button><button class="function-key" type="button" data-key="D">D</button>
+              </div>
+              <div class="keypad-footer"><span><kbd>*</kbd> apagar</span><span><kbd>#</kbd> confirmar</span><span><kbd>A</kbd> admin</span></div>
+              <div class="demo-password-hint"><span>Senha de demonstração</span><kbd>3912</kbd></div>
+            </article>
+          </section>
+
+          <section class="lower-grid">
+            <article class="panel activity-panel" id="atividade">
+              <div class="panel-heading lower-panel-heading">
+                <div><div class="section-kicker">ACOMPANHAMENTO</div><h2>Atividade recente</h2></div>
+                <a class="text-link" href="#atividade">Ver histórico <span>→</span></a>
+              </div>
+              <div class="activity-list" id="activityList" aria-live="polite">
+                <div class="activity-row">
+                  <span class="activity-symbol approved-symbol">↗</span>
+                  <span class="activity-copy"><strong>Acesso liberado</strong><small>Morador · Portão social</small></span>
+                  <span class="activity-method">Senha</span><time>09:42:18</time><span class="activity-status approved">Autorizado</span>
+                </div>
+                <div class="activity-row">
+                  <span class="activity-symbol denied-symbol">×</span>
+                  <span class="activity-copy"><strong>Tentativa não autorizada</strong><small>Visitante · Portão social</small></span>
+                  <span class="activity-method">Senha</span><time>09:36:51</time><span class="activity-status denied">Negado</span>
+                </div>
+                <div class="activity-row">
+                  <span class="activity-symbol approved-symbol">↗</span>
+                  <span class="activity-copy"><strong>Acesso liberado</strong><small>Funcionário · Portão social</small></span>
+                  <span class="activity-method">Senha</span><time>09:18:04</time><span class="activity-status approved">Autorizado</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel circuit-panel" id="circuito">
+              <div class="panel-heading lower-panel-heading">
+                <div><div class="section-kicker">EMULAÇÃO ARDUINO</div><h2>Visão do circuito</h2></div>
+                <span class="board-chip">UNO</span>
+              </div>
+              <div class="circuit-illustration" aria-label="Diagrama simulado do circuito Arduino e seus componentes">
+                <div class="wire wire-green"></div><div class="wire wire-red"></div><div class="wire wire-yellow"></div>
+                <div class="board">
+                  <span class="board-usb"></span><span class="board-chip-main">ATMEGA328P</span><span class="board-logo">∞</span>
+                  <span class="board-pin pin-one"></span><span class="board-pin pin-two"></span><span class="board-pin pin-three"></span>
+                  <span class="board-label">ARDUINO</span><span class="board-model">UNO</span>
+                </div>
+                <div class="component component-lcd"><span class="component-screen"><b>PORTARIA</b><small>Digite sua senha</small></span><span class="component-name">LCD 16×2</span></div>
+                <div class="component component-keypad"><span class="tiny-keys"><i>1</i><i>2</i><i>3</i><i>A</i><i>4</i><i>5</i><i>6</i><i>B</i><i>7</i><i>8</i><i>9</i><i>C</i><i>*</i><i>0</i><i>#</i><i>D</i></span><span class="component-name">TECLADO 4×4</span></div>
+                <div class="component-leds"><i class="tiny-led tiny-red" id="circuitRedLed"></i><i class="tiny-led tiny-green" id="circuitGreenLed"></i></div>
+                <div class="component component-buzzer" id="circuitBuzzer"><span>◖</span></div>
+              </div>
+              <div class="component-legend"><span><i class="legend-dot blue-dot"></i> Arduino Uno</span><span><i class="legend-dot"></i> LCD + keypad</span><span><i class="legend-dot red-dot"></i> LEDs + buzzer</span></div>
+            </article>
+          </section>
+
+          <section class="panel serial-panel" id="integracao">
+            <div class="serial-heading">
+              <div class="serial-title"><span class="serial-terminal">&gt;_</span><div><div class="section-kicker">PONTE PARA O HARDWARE</div><h2>Monitor de comunicação</h2></div></div>
+              <div class="serial-controls"><span class="serial-ready"><i></i> SIMULAÇÃO ATIVA</span><button type="button" id="clearLogButton" class="clear-log-button">Limpar registro</button></div>
+            </div>
+            <div class="serial-console" id="serialConsole" role="log" aria-live="polite">
+              <div class="serial-entry"><time>09:42:18.204</time><span class="serial-rx">RX</span><code>TECLADO: tecla pressionada [#]</code></div>
+              <div class="serial-entry"><time>09:42:18.192</time><span class="serial-rx">RX</span><code>ACESSO: senha válida · autorizado</code></div>
+              <div class="serial-entry"><time>09:42:18.180</time><span class="serial-tx">TX</span><code>LED_VERDE: ligado · LED_VERMELHO: desligado</code></div>
+              <div class="serial-entry"><time>09:42:18.168</time><span class="serial-tx">TX</span><code>PORTAO: liberar · BUZZER: confirmação</code></div>
+              <div class="serial-entry"><time>09:42:16.004</time><span class="serial-rx">RX</span><code>SISTEMA: Arduino Uno inicializado · pronto</code></div>
+            </div>
+            <div class="serial-foot"><span><i></i> Protocolo de demonstração · pronto para integração serial</span><span>Arduino Uno <b>·</b> 9600 baud</span></div>
+          </section>
+
+          <footer class="page-footer"><span>© 2025 Sentinela Tecnologia · Painel demonstrativo</span><span><i></i> Seus dados estão protegidos</span></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
